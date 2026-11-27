@@ -2539,3 +2539,359 @@ section.contact-us-page .right-info ul li span {
   width: 100%;
   height: 100%;
 }
+/* ============================================================
+   Readability & responsive fixes (2026-11)
+   ============================================================ */
+
+/* Left-align body text: justified text leaves large gaps on narrow screens */
+p,
+.main-timeline .timeline-content ul.description {
+  text-align: left;
+}
+
+/* Safety net against sideways scrolling (clip keeps window scrolling intact) */
+body {
+  overflow-x: clip;
+}
+
+/* Hero: let content grow instead of overflowing under the navbar */
+@media (max-width: 991.98px) {
+  .main-banner {
+    height: auto;
+    min-height: 100vh;
+    padding: 120px 0 70px;
+  }
+  .main-banner h2 {
+    font-size: 36px;
+  }
+  .main-banner h6 {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+  .main-banner p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+/* About Me photo: keep it a reasonable size when columns stack */
+section.interior-design .left-image {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* Education cards: let long badges wrap, stack columns below lg */
+.card .degree-badge,
+.card .thesis-badge {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
+}
+.card .accordion-button {
+  align-items: flex-start;
+}
+.card .accordion-button .row {
+  min-width: 0;
+}
+.card .edu-school h5 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.card .edu-date p {
+  white-space: nowrap;
+  font-size: 16px;
+}
+@media (max-width: 991.98px) {
+  .card .edu-school h5,
+  .card .edu-date p {
+    text-align: left;
+    margin-bottom: 4px;
+  }
+  .card .edu-school h5 br {
+    display: none;
+  }
+}
+@media (max-width: 575.98px) {
+  .card .accordion-button .avatar {
+    display: none;
+  }
+  .card .card-body {
+    padding: 0.5rem;
+  }
+}
+
+/* Navbar: keep logo and menu button on one line on phones */
+@media (max-width: 575.98px) {
+  header .main-navigation .navbar-brand {
+    max-width: 65%;
+  }
+  header .main-navigation .navbar-brand img,
+  header.nav-scrolled .main-navigation .navbar-brand img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Long pill badges (timeline locations, work tags) wrap instead of overflowing */
+.location-badge .badge,
+.badge.work-badge {
+  white-space: normal;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+/* ============================================================
+   Mobile-friendly layout pass (2026-11)
+   ============================================================ */
+
+/* Timeline cards: reserve the hover border so cards don't jump */
+.main-timeline .timeline-content {
+  border: 2px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Phones: single-column timeline with a slim rail and date pills */
+@media (max-width: 767.98px) {
+  .main-timeline:before {
+    left: 7px;
+    right: auto;
+    margin: 0;
+  }
+  .main-timeline .timeline {
+    padding-left: 30px;
+    margin-bottom: 28px;
+  }
+  .main-timeline .icon {
+    top: 6px;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .main-timeline .icon:before,
+  .main-timeline .timeline:hover .icon:before {
+    left: 0;
+    background: #c51230;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px #c51230;
+  }
+  .main-timeline .icon:after {
+    display: none;
+  }
+
+  .main-timeline .date-content,
+  .main-timeline .timeline:nth-child(2n) .date-content {
+    width: 100%;
+    float: none;
+    margin: 0 0 10px 0;
+  }
+  .main-timeline .date-outer {
+    width: auto;
+    height: auto;
+    margin: 0;
+    text-align: left;
+  }
+  .main-timeline .date-outer:before,
+  .main-timeline .date-outer:after {
+    display: none;
+  }
+  .main-timeline .date {
+    position: static;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    width: auto;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #232323;
+  }
+  .main-timeline .month,
+  .main-timeline .year {
+    display: inline;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .main-timeline .year em {
+    color: #ff8a8d;
+  }
+
+  .main-timeline .timeline-content,
+  .main-timeline .timeline:nth-child(2n) .timeline-content {
+    width: 100%;
+    float: none;
+    padding: 18px 16px;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  }
+  .main-timeline .timeline:hover .timeline-content {
+    border: 1px solid #c6c6c6;
+    background-color: #ffffff;
+  }
+  .main-timeline .title,
+  .main-timeline .sub-title,
+  .main-timeline .timeline-content .location-badge {
+    text-align: left;
+  }
+  .main-timeline .title {
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .main-timeline .sub-title,
+  .main-timeline .sub-title em {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .main-timeline .timeline-content .location-badge {
+    margin-bottom: 10px;
+  }
+  .main-timeline .timeline-content ul.description li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 0 8px 18px;
+  }
+  .main-timeline .timeline-content ul.description li:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Contact tiles: fluid width, compact rows on phones */
+section.contact-us-page .right-info ul li {
+  width: 100%;
+  max-width: 275px;
+}
+@media (max-width: 767.98px) {
+  section.contact-us-page .contact-page-form {
+    padding: 16px;
+  }
+  section.contact-us-page .right-info ul li,
+  section.contact-us-page .right-info ul li:hover {
+    max-width: none;
+    height: auto;
+    padding: 16px 18px;
+    margin: 6px 0;
+    text-align: left;
+  }
+  section.contact-us-page .right-info ul li a {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    align-items: center;
+  }
+  section.contact-us-page .right-info ul li .icon {
+    grid-row: span 2;
+  }
+  section.contact-us-page .right-info ul li .icon svg {
+    width: 36px;
+    height: 36px;
+  }
+  section.contact-us-page .right-info ul li h6 {
+    margin: 0;
+    font-size: 16px;
+  }
+  section.contact-us-page .right-info ul li span {
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* Hero scroll arrow overlaps text on short/narrow screens */
+@media (max-width: 767.98px) {
+  .scroll_down {
+    display: none;
+  }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Wrapped location pills read better with a softer corner on phones */
+@media (max-width: 767.98px) {
+  .main-timeline .location-badge .badge {
+    border-radius: 10px !important;
+    font-size: 12px;
+    text-align: left;
+  }
+}
+
+/* Phones show the static banner image (no 3D animation): darken it so text stays readable */
+@media (max-width: 767.98px) {
+  .main-banner {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+      url(../images/Circletech_bg2.jpg);
+  }
+}
+
+/* ============================================================
+   Recent Works cards: 2-column grid on phones/tablets
+   ============================================================ */
+
+/* Touch screens have no hover: the description overlay would only
+   swallow the first tap, so let taps go straight to the project page */
+@media (hover: none) {
+  section.whats-trending .right-image .thumb .hover-effect {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  section.whats-trending .right-image {
+    padding: 0 6px 14px;
+  }
+  section.whats-trending .right-image .thumb {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+  section.whats-trending .right-image .thumb > a {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  section.whats-trending .right-image .thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    box-shadow: none;
+  }
+  /* Title sits under the image instead of covering it */
+  section.whats-trending .right-image .thumb span.banner_title {
+    position: static;
+    flex-grow: 1;
+    display: block;
+    opacity: 1;
+    background: #ffffff;
+    color: #232323;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
+    padding: 8px 10px 10px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: none;
+  }
+  section.whats-trending .right-image .thumb span.banner_research,
+  section.whats-trending .right-image .thumb span.banner_project {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-top-left-radius: 10px;
+  }
+}
