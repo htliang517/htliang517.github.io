@@ -143,7 +143,7 @@
                             <span class="badge work-type-badge border">Mechatronics</span>
                             <span class="badge work-type-badge border">Arduino</span>
                             <span class="badge work-type-badge border">ATmega328p</span>
-                            <span class="badge work-type-badge border">Embeded-C</span>
+                            <span class="badge work-type-badge border">Embedded C</span>
                         </h4>
                     </div>
                     <div class="main-image">                   
@@ -173,7 +173,7 @@
                                         The design of the robot car used in the whole competition are the same for each team.
                                         However, each team possess the flexibility to choose what sensors they are using.
                                         The main microcontroller we are using during the competition is ATmega328p inserted on the breadboard.
-                                        Arduino is working as the ISP (In-System Programming) helping us to flash our embeded-C code into ATmega328p in a convinient way.
+                                        Arduino is working as the ISP (In-System Programming) helping us to flash our embedded C code into ATmega328p conveniently.
                                         Multiple sensors are also equipped on the car.
                                         A DMS sensor is attached on the upper front layer providing the distance information for the robot to navigate in the maze.
                                         Three IR sensors are attached on the bottom layer facing the ground.
@@ -202,7 +202,7 @@
                                     <h5>Figure 3. Line tracker competition venue </h5>
                                     <p>
                                         Commencing from the designated start line, the robot autonomously navigates through the entire route.
-                                        Running out of the route or taking shortcuts are prohibitted in the task.
+                                        Running out of the route or taking shortcuts are prohibited in the task.
                                         Any such violation will cause the robot car to return to the start and start again.
                                         The timer will not be reset during the competition.
                                         All teams are allotted a maximum of 2 minutes for each attempt. 
@@ -220,7 +220,7 @@
                                     <p>
                                         The venue of the maze is surrounded by walls higher than the height of the robot.
                                         The robot car would enter a small door and starts to navigate to the exit of the maze autonomously.
-                                        If the robot is stucked in the maze, reseting the robot and start from the start line is acceptable.
+                                        If the robot is stuck in the maze, resetting the robot and start from the start line is acceptable.
                                         The timer, however, will not be reset during the competition.
                                         Same as the line tracker competition, all teams are allotted a maximum of 2 minutes for each attempt. 
                                     </p>
@@ -235,7 +235,7 @@
                                 When the middle IR sensor registers the highest value, the robot moves forward at full speed. 
                                 If the right IR sensor detects a higher value, the robot adjusts its trajectory by slowing the right wheel and speeding up the left wheel. 
                                 Conversely, when the left IR sensor detects a higher value, the robot adjusts by slowing the left wheel and accelerating the right wheel. 
-                                This method ensuresthe robot to correctly navigate along the black line.
+                                This method ensures the robot to correctly navigate along the black line.
                                 PID control was also implemented in the task.
                                 However, we discovered that, in this competition, using PD control is sufficient and better than using PID control.
                             </p>
@@ -244,7 +244,7 @@
                             <h6>&gt; Maze Solver</h6>
                             <p>
                                 According to the maze shape, one of the solution is to equipped both DMS sensor and ultrasonic sensor on the front and right of the robot.
-                                The robot could then navigate along the right wall util it reaches the exit.
+                                The robot could then navigate along the right wall until it reaches the exit.
                                 Nonetheless, after testing, we discovered that the voltage of the alkaline battery could drop as the battery usage time increases
                                 causing the sensing value of DMS sensor and the pwm of the motor to change.
                                 This problem could then cause the algorithm failed.
@@ -342,13 +342,9 @@
 
                                     <p>
 
-                                        Master's in Autonomy and Robotics at University of Illinois Urbana-Champaign. 
-
-                                        B.S. in Biomechatronics Engineering from National Taiwan University. 
-
-                                        Passionate about building autonomous systems and computer vision solutions. 
-
-                                        Enjoys photography and hiking. Seeking robotics and software development opportunities.
+                                        Application Engineer at WeRide, working on Level 4 robotaxi deployment and
+                                        validation. M.Eng. in Autonomy and Robotics from UIUC; B.S. in Biomechatronics
+                                        Engineering from National Taiwan University. Enjoys photography and hiking.
 
                                     </p>
 
