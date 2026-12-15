@@ -1728,10 +1728,9 @@
 
     <script src="assets\js\vanta.net.min.js"></script>
     <script>
-        // The 3D background is heavy on phones and ignores reduced-motion settings,
-        // so only run it on larger screens; phones keep the static banner image.
-        var wantsVanta = window.matchMedia("(min-width: 768px)").matches &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // Run the animated background on every screen size; only skip it for visitors
+        // who turned on "reduce motion" in their OS (they see the static banner image).
+        var wantsVanta = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (wantsVanta) VANTA.NET({
             el: "#vanta_bg",
             mouseControls: true,
