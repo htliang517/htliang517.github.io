@@ -145,6 +145,7 @@
                             <span class="badge work-type-badge border">ROS</span>
                             <span class="badge work-type-badge border">Sonar Sensor</span>
                             <span class="badge work-type-badge border">Ardupilot</span>
+                            <span class="badge work-type-badge border">RTK GPS</span>
                             <span class="badge work-type-badge border">BlueOS</span>
                         </h4>
                     </div>
@@ -180,8 +181,8 @@
                             and effective system for mapping these environments. By creating detailed underwater maps
                             and identifying hazards, this technology can enhance safety for marine operations, support
                             critical environmental monitoring, and provide valuable data for aquaculture management. Our
-                            goal was to build a robust foundation for a system that could eventually perform these tasks
-                            autonomously.
+                            goal was to build a robust foundation for a system that could eventually plan surveys and
+                            detect hazards on its own.
                         </p>
                         <h4>Approaches</h4>
                         <p>
@@ -198,18 +199,19 @@
                         <h6>&gt; Platform & Onboard System</h6>
                         <p>
                             The BlueBoat was equipped with a Raspberry Pi companion computer running BlueOS and an
-                            ArduPilot-based flight control unit for navigation. All onboard components communicated
+                            ArduPilot-based flight control unit for navigation, with RTK GPS for accurate positioning. All onboard components communicated
                             using the MAVLink protocol. For data acquisition, we integrated a Ping Sonar
                             Altimeter/Echosounder and Cerulean Omniscan 450 side-scan sonar units.
                         </p>
                         <h6>&gt; Ground Control & Data Workflow</h6>
                         <p>
-                            TA ground station, consisting of a laptop running QGroundControl software, communicated with
+                            A ground station, consisting of a laptop running QGroundControl software, communicated with
                             the BlueBoat via a WiFi link. To ensure the operational stability of the vessel, we designed
                             the architecture to offload computationally intensive tasks—like real-time mapping and sonar
-                            data processing—from the boat to the more powerful ground station laptop. Missions were
-                            planned in QGroundControl, and the boat was operated under manual control to collect
-                            GPS-tagged depth and sonar data. This raw data was then processed using Python scripts to
+                            data processing—from the boat to the more powerful ground station laptop. Survey missions
+                            were planned in QGroundControl, and the boat drove them autonomously using RTK GPS waypoint
+                            navigation while collecting GPS-tagged depth and sonar data. Manual control was used only
+                            to recover the boat. This raw data was then processed using Python scripts to
                             generate visualizations.
                         </p>
                         </p>
@@ -239,7 +241,7 @@
                         <div class="col-sm-12">
                             <img src="../assets/images/works/projects/BlueBoat/SideSonarResult.png"
                                 alt="'SideSonarResult">
-                            <h5>Figure 2. Result of side-scan sonar data processing</h5>
+                            <h5>Figure 3. Result of side-scan sonar data processing</h5>
                         </div>
                         <h6>&gt; Demo Video</h6>
                         <div class="col-sm-12">

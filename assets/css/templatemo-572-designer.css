@@ -2895,3 +2895,9 @@ section.contact-us-page .right-info ul li {
     border-top-left-radius: 10px;
   }
 }
+
+/* Long URLs in project / research pages: wrap instead of running past the screen edge */
+.article-content a,
+.article-content td {
+  overflow-wrap: anywhere;
+}

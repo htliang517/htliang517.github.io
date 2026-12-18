@@ -180,7 +180,7 @@
                             eliminate dependence on costly sensors like LiDAR, thereby making autonomous technology more
                             accessible and scalable.
                             Our system is designed to perform real-time lane following while seamlessly handling
-                            critical scenarios such as stop sign detection, pedestrian avoidance, and navigating road
+                            critical scenarios such as stop sign detection, yielding to pedestrians, and navigating road
                             work zones, showcasing its potential to enhance safety and adaptability across diverse
                             driving environments.
                         </p>
@@ -188,7 +188,7 @@
                         <p>
                         <h6>Hardware Architecture</h6>
                         The whole system is based on ROS Noetic. All the nodes are running on a companion computer
-                        equipped on the rover.
+                        equipped on the vehicle.
                         <h6>&gt; GEMe2 Vehicle</h6>
                         <p>
                             The following figure 1. is the hardware architecture of the GEMe2 Vehicle:
@@ -347,15 +347,14 @@
                             detecting a stop sign, the system triggers a braking mechanism to bring the vehicle to a
                             complete halt.
                             <br><br>
-                            - [2] Pedestrian Avoidance: <br>The system can detect pedestrians in the vehicle's path.
-                            When a
-                            pedestrian is detected, the system activates an avoidance maneuver, such as steering around
-                            the pedestrian or slowing down significantly.
+                            - [2] Yielding to Pedestrians: <br>The system can detect pedestrians in the vehicle's path.
+                            When a pedestrian is detected, the vehicle slows down, comes to a stop, waits for the
+                            pedestrian to finish crossing the lane, and then resumes driving.
                             <br><br>
                             - [3] Road Work Zone Navigation: <br>
                             The system can identify warning cones or other markers indicating
-                            road work zones. Upon detection, the system adjusts the vehicle's path to safely navigate
-                            through the work zone, potentially slowing down or changing lanes as necessary.
+                            road work zones. Upon detection, the system re-plans the vehicle's path to steer around
+                            the marked area and then returns to normal lane following.
                             <br><br>
                             By integrating YOLO v8 into our autonomous navigation system, we can enhance its safety and
                             reliability by enabling it to proactively respond to challenging real-world driving
@@ -365,13 +364,11 @@
                         </p>
                         <h4>Results</h4>
                         <p>
-                            In summary, this project successfully demonstrates the ability to achieve lane following on
-                            a full track, both in Gazebo simulation and in the real world. The system is capable of
-                             navigating the lane, detecting stop signs, and identifying pedestrians, with the
-                            vehicle coming to a stop when necessary. After a brief pause, the vehicle resumes motion
-                            once no additional obstacles are detected. Additionally, the system can intelligently plan
-                            and adjust its path when encountering road work zones, ensuring safe navigation through such
-                            areas. This project showcases the effectiveness of a vision-based autonomous driving system
+                            In summary, this project achieved lane following on a full track, and every scenario was
+                            tested both in Gazebo simulation and on the real GEMe2 vehicle. The vehicle stops at stop
+                            signs; when it detects a pedestrian, it slows down, stops, waits for the pedestrian to cross,
+                            and then resumes driving. When it encounters a road work zone, it plans a path around the
+                            marked area and continues along the lane. This project showcases the effectiveness of a vision-based autonomous driving system
                             in real-world scenarios.
                         
                         <h6>&gt; Quick Demo</h6>
